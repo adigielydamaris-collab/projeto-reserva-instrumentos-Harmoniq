@@ -20,12 +20,29 @@
         <span class="nav-ic">◉</span>
         Perfil
       </a>
+          {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="nav">
+                <span class="nav-ic">↪</span>
+                Sair
+            </button>
+        </form>
+    {% else %}
+        <a class="nav" href="{% url 'login' %}">
+            Entrar
+        </a>
+    {% endif %}
     </nav>
     <div class="side-foot">
-      <div class="avatar">A</div>
+      <div class="avatar">{{ user.get_full_name|default:user.username|first|upper }}</div>
       <div>
-        <strong>Adigiely</strong>
+        {% if user.is_authenticated %}
+        <strong>{{ user.get_full_name|default:user.username }}</strong>
         <p class="muted sm">Estudante</p>
+        {% else %}
+        <p class="muted sm">Visitante</p>
+        {% endif %} 
       </div>
       <span class="logout" title="Sair"><a href="{% url 'core:login' %}">⎋</a></span>
     </div>

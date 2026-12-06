@@ -19,7 +19,7 @@
         <header class="hero-welcome">
             <div>
               <span class="kicker">Bem-vinda de volta</span>
-              <h3>Olá, Adigiely 👋</h3>
+              <h3>Olá, {{ user.get_full_name|default:user.username }}👋</h3>
               <p class="muted">
                 Pronta para tocar hoje? Veja o acervo, seus empréstimos
                 ativos e novidades do estúdio.
