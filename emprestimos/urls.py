@@ -23,4 +23,5 @@ urlpatterns = [
     path('instrumentos/', include('instrumentos.urls', namespace='instrumentos')),
     path('meus_emprestimos/', include('meus_emprestimos.urls', namespace='meus_emprestimos')),
     path('contas/',include('django.contrib.auth.urls')),
+    path("users/", include("users.urls")),
 ]
