@@ -1,0 +1,648 @@
+/* =====================================================
+   HARMONIQ - TELA DE LOGIN
+   Estilos exclusivos da autenticação
+===================================================== */
+
+
+/* Centralização da página */
+
+.device-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+
+    margin: 0;
+
+    background: transparent;
+    border: none;
+}
+
+
+/* Área principal */
+
+.device-login .app-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: 480px;
+
+    margin: 0 auto;
+    padding: 24px;
+
+    min-height: 100vh;
+}
+
+
+/* Container do formulário */
+
+.device-login .auth-container {
+    width: 100%;
+}
+
+
+/* Cartão de login */
+
+.device-login .auth-card {
+    width: 100%;
+    max-width: 420px;
+
+    margin: 0 auto;
+    padding: 38px 32px;
+
+    background: linear-gradient(
+        180deg,
+        var(--surface) 0%,
+        var(--surface-2) 100%
+    );
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    box-shadow:
+        0 30px 60px -30px rgba(20, 10, 80, 0.7),
+        0 8px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Identidade visual */
+
+.device-login .auth-brand {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+
+/* Logo */
+
+.device-login .auth-brand .logo {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto;
+
+    border-radius: 16px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--grad);
+
+    font-size: 30px;
+    color: #fff;
+
+    box-shadow: 0 10px 30px -10px rgba(124, 92, 255, 0.6);
+}
+
+
+/* Título */
+
+.device-login .auth-brand h1 {
+    margin: 16px 0 6px;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+
+/* Subtítulo */
+
+.device-login .auth-brand p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* Formulário */
+
+.device-login form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+    width: 100%;
+}
+
+
+/* Campos */
+
+.device-login .field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+/* Labels */
+
+.device-login .field label {
+    font-size: 12px;
+
+    color: var(--muted);
+
+    letter-spacing: 0.04em;
+    font-weight: 500;
+}
+
+
+/* Inputs */
+
+.device-login .field input {
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+
+    padding: 12px 14px;
+
+    color: var(--text);
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s,
+        background 0.15s;
+}
+
+
+/* Placeholder */
+
+.device-login .field input::placeholder {
+    color: #5f6796;
+}
+
+
+/* Foco dos campos */
+
+.device-login .field input:focus {
+    border-color: #7c5cff;
+
+    background: rgba(124, 92, 255, 0.08);
+}
+
+
+/* Botão de entrar */
+
+.device-login .auth-card .btn-primary {
+    width: 100%;
+
+    border: none;
+    border-radius: 10px;
+
+    padding: 12px 18px;
+
+    background: var(--grad);
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 24px -12px rgba(74, 139, 255, 0.7);
+
+    transition:
+        transform 0.1s,
+        filter 0.15s;
+}
+
+
+/* Hover do botão */
+
+.device-login .auth-card .btn-primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+
+/* Rodapé */
+
+.device-login .auth-foot {
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 13px;
+
+    margin-top: 18px;
+}
+
+
+/* Link para cadastro */
+
+.device-login .auth-foot a {
+    color: #cdbcff;
+
+    text-decoration: none;
+    font-weight: 500;
+
+    transition: color 0.15s;
+}
+
+
+.device-login .auth-foot a:hover {
+    color: #fff;
+}
+
+
+/* Mensagens de erro do Django */
+
+.device-login .errorlist {
+    list-style: none;
+
+    color: #ff8585;
+    font-size: 12px;
+
+    margin-top: 4px;
+}
+
+
+.device-login .errorlist li {
+    margin-bottom: 4px;
+}
+
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+
+    .device-login .app-main {
+        padding: 18px;
+    }
+
+    .device-login .auth-card {
+        padding: 28px 22px;
+    }
+
+    .device-login .auth-brand h1 {
+        font-size: 21px;
+    }
+
+}
+
+
+
+
+
+
+/* =====================================================
+   HARMONIQ - TELA DE CADASTRO
+   Reaproveitando o layout do login
+===================================================== */
+
+
+/* Estrutura principal: mesma lógica do login */
+
+.device-signup {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+
+    margin: 0;
+
+    background: transparent;
+    border: none;
+}
+
+
+/* Área principal */
+
+.device-signup .app-main {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 520px;
+
+    min-height: 100vh;
+
+    margin: 0 auto;
+    padding: 24px;
+}
+
+
+/* Container */
+
+.device-signup .signup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Cartão */
+
+.device-signup .signup-card {
+    width: 100%;
+    max-width: 460px;
+
+    margin: 0 auto;
+    padding: 38px 32px;
+
+    background: linear-gradient(
+        180deg,
+        var(--surface) 0%,
+        var(--surface-2) 100%
+    );
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    box-shadow:
+        0 30px 60px -30px rgba(20, 10, 80, 0.7),
+        0 8px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Identidade visual */
+
+.device-signup .auth-brand {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+
+/* Logo */
+
+.device-signup .auth-brand .logo {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto;
+
+    border-radius: 16px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--grad);
+
+    font-size: 30px;
+    color: #fff;
+
+    box-shadow: 0 10px 30px -10px rgba(124, 92, 255, 0.6);
+}
+
+
+/* Título */
+
+.device-signup .auth-brand h1 {
+    margin: 16px 0 6px;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+
+/* Subtítulo */
+
+.device-signup .auth-brand p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* Formulário */
+
+.device-signup .signup-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    width: 100%;
+    margin: 0;
+}
+
+
+/* Campos gerados pelo Django */
+
+.device-signup .signup-form p {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 6px;
+    margin: 0;
+}
+
+
+/* Labels */
+
+.device-signup .signup-form label {
+    font-size: 12px;
+
+    color: var(--muted);
+
+    letter-spacing: 0.04em;
+    font-weight: 500;
+}
+
+
+/* Inputs */
+
+.device-signup .signup-form input:not([type="checkbox"]) {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+
+    padding: 12px 14px;
+
+    color: var(--text);
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s,
+        background 0.15s;
+}
+
+
+/* Foco */
+
+.device-signup .signup-form input:focus {
+    border-color: #7c5cff;
+
+    background: rgba(124, 92, 255, 0.08);
+}
+
+
+/* Textos auxiliares */
+
+.device-signup .signup-form .helptext {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* Listas de instruções do Django */
+
+.device-signup .signup-form ul {
+    padding-left: 18px;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* Erros */
+
+.device-signup .signup-form .errorlist,
+.device-signup .errorlist {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+    color: #ff8585;
+    font-size: 12px;
+}
+
+
+/* Botão cadastrar */
+
+.device-signup .signup-form .btn-primary {
+    display: block;
+
+    width: 100%;
+
+    border: none;
+    border-radius: 10px;
+
+    padding: 12px 18px;
+
+    background: var(--grad);
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 24px -12px rgba(74, 139, 255, 0.7);
+
+    transition:
+        transform 0.1s,
+        filter 0.15s;
+}
+
+
+/* Hover */
+
+.device-signup .signup-form .btn-primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+
+/* Rodapé */
+
+.device-signup .auth-foot {
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 13px;
+
+    margin-top: 18px;
+}
+
+
+/* Link para login */
+
+.device-signup .auth-foot a {
+    color: #cdbcff;
+
+    text-decoration: none;
+    font-weight: 500;
+
+    transition: color 0.15s;
+}
+
+
+.device-signup .auth-foot a:hover {
+    color: #fff;
+}
+
+
+/* Responsividade */
+
+@media (max-width: 560px) {
+
+    .device-signup .app-main {
+        padding: 18px;
+    }
+
+    .device-signup .signup-card {
+        padding: 26px 20px;
+    }
+
+    .device-signup .auth-brand h1 {
+        font-size: 21px;
+    }
+
+    .device-signup .auth-brand .logo {
+        width: 54px;
+        height: 54px;
+
+        font-size: 26px;
+    }
+
+}
+
+
+.auth-message {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-message.success {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+}

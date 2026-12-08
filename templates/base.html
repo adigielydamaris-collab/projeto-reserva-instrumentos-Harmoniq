@@ -10,10 +10,18 @@
 </head>
 <body>
   <div class="page">
-    <div class="device">
-      
-        {% include 'fragments/nav.html' %}
+    <div class="device
+        {% if request.resolver_match.url_name == 'login' %}
+            device-login
+        {% elif request.resolver_match.url_name == 'cadastrar_usuario' %}
+            device-signup
+        {% endif %}
+    ">
 
+        {% if request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'cadastrar_usuario' %}
+          {% include 'fragments/nav.html' %}
+        {% endif %}
+        
       <main class="app-main">
         {% block header %}
         <header class="hero-welcome">
