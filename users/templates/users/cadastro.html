@@ -1,19 +1,54 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock extra_css %}
+
+{% block header %}
+{% endblock header %}
+
 {% block content %}
 
-{%block header%}
-{%endblock header%}
+<div class="signup-container">
 
-<h1>Criar conta</h1>
+    <div class="signup-card">
 
-<form method="POST">
-    {% csrf_token %}
+        <div class="auth-brand">
 
-    {{ form.as_p }}
+            <div class="logo">♫</div>
 
-    <button type="submit">Cadastrar</button>
-</form>
+            <h1>Criar conta</h1>
 
-<a href="{% url 'login' %}">Já tenho uma conta</a>
+            <p>Preencha seus dados para começar</p>
 
-{% endblock %}
+        </div>
+
+        <form method="POST" class="signup-form">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-primary">
+                Cadastrar
+            </button>
+
+        </form>
+
+        <div class="auth-foot">
+
+            Já possui uma conta?
+
+            <a href="{% url 'login' %}">
+                Entrar
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}
