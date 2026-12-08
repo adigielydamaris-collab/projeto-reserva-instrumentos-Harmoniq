@@ -1,103 +1,255 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'instrumentos/css/style.css' %}">
+<link rel="stylesheet" href="{% static 'instrumentos/css/lista.css' %}">
 {% endblock extra_css %}
 
-{%block header%}
-{%endblock header%}
+{% block header %}
+{% endblock header %}
 
 {% block content %}
-        <div class="app-bar">
-            <div>
-            <h3>Instrumentos</h3>
-            <p class="muted">Explore o acervo e solicite empréstimo em até 3 etapas</p>
-            </div>
-            <div class="search">
-            <input placeholder="Buscar por nome ou tipo…" readonly />
-            </div>
-        </div>
 
-        <div class="chips">
-            <span class="chip chip-on">Todos</span>
-            <span class="chip">Cordas</span>
-            <span class="chip">Sopro</span>
-            <span class="chip">Percussão</span>
-            <span class="chip">Teclas</span>
-        </div>
+<!-- CABEÇALHO -->
 
-        <div class="cards">
-            <article class="card">
-            <div class="card-art art-violao"><span>🎸</span></div>
+<div class="app-bar" id="inicio">
+
+    <div>
+        <h3>Instrumentos</h3>
+        <p class="muted">
+            Explore o acervo e consulte a disponibilidade dos instrumentos.
+        </p>
+    </div>
+
+    {% if user.is_staff %}
+        <a href="{% url 'instrumentos:cadastrar' %}"
+           class="btn btn-primary">
+            + Adicionar instrumento
+        </a>
+    {% endif %}
+
+</div>
+
+
+<!-- MENSAGENS DO DJANGO -->
+
+{% if messages %}
+    {% for message in messages %}
+        <p class="mensagem-lista">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endif %}
+
+
+<!-- PESQUISA -->
+
+<form method="GET" class="search">
+
+    <input
+        type="search"
+        name="q"
+        placeholder="Buscar por nome, descrição ou categoria..."
+        value="{{ busca }}"
+    >
+
+    <button type="submit" class="btn btn-primary">
+        Buscar
+    </button>
+
+    {% if busca %}
+        <a href="{% url 'instrumentos:lista' %}"
+           class="btn btn-outline">
+            Limpar
+        </a>
+    {% endif %}
+
+</form>
+
+
+<!-- NAVEGAÇÃO POR CATEGORIAS -->
+
+<nav class="chips" aria-label="Categorias">
+
+    <a href="{% url 'instrumentos:lista' %}"
+       class="chip {% if not categoria_atual %}chip-on{% endif %}">
+        Todos
+    </a>
+
+    <a href="?categoria=cordas"
+       class="chip {% if categoria_atual == 'cordas' %}chip-on{% endif %}">
+        🎸 Cordas
+    </a>
+
+    <a href="?categoria=sopro"
+       class="chip {% if categoria_atual == 'sopro' %}chip-on{% endif %}">
+        🎷 Sopro
+    </a>
+
+    <a href="?categoria=percussao"
+       class="chip {% if categoria_atual == 'percussao' %}chip-on{% endif %}">
+        🥁 Percussão
+    </a>
+
+    <a href="?categoria=teclas"
+       class="chip {% if categoria_atual == 'teclas' %}chip-on{% endif %}">
+        🎹 Teclas
+    </a>
+
+</nav>
+
+
+<!-- TÍTULO DA CATEGORIA -->
+
+<div class="secao-cabecalho">
+
+    <h4>{{ nome_categoria }}</h4>
+
+    <span class="muted">
+        {{ instrumentos.paginator.count }} instrumento(s) encontrado(s)
+    </span>
+
+</div>
+
+
+<!-- CARDS DOS INSTRUMENTOS -->
+
+<div class="cards">
+
+    {% for instrumento in instrumentos %}
+
+        <article class="card">
+
+            <div class="card-art">
+
+                <span>
+                    {% if instrumento.tipo == "Cordas" %}
+                        🎸
+                    {% elif instrumento.tipo == "Sopro" %}
+                        🎷
+                    {% elif instrumento.tipo == "Percussão" %}
+                        🥁
+                    {% elif instrumento.tipo == "Teclas" %}
+                        🎹
+                    {% else %}
+                        🎵
+                    {% endif %}
+                </span>
+
+            </div>
+
             <div class="card-body">
-                <div class="card-top">
-                <h4>Violão Tagima</h4>
-                <span class="pill pill-ok">Disponível</span>
-                </div>
-                <p class="muted">Cordas · Acústico</p>
-                <button class="btn btn-outline">Solicitar empréstimo</button>
-            </div>
-            </article>
 
-            <article class="card">
-            <div class="card-art art-violino"><span>🎻</span></div>
-            <div class="card-body">
                 <div class="card-top">
-                <h4>Violino Yamaha V3</h4>
-                <span class="pill pill-ok">Disponível</span>
-                </div>
-                <p class="muted">Cordas · Erudito</p>
-                <button class="btn btn-outline">Solicitar empréstimo</button>
-            </div>
-            </article>
 
-            <article class="card">
-            <div class="card-art art-sax"><span>🎷</span></div>
-            <div class="card-body">
-                <div class="card-top">
-                <h4>Saxofone Alto</h4>
-                <span class="pill pill-busy">Emprestado</span>
-                </div>
-                <p class="muted">Sopro · Metal</p>
-                <button class="btn btn-disabled" disabled>Indisponível</button>
-            </div>
-            </article>
+                    <h4>{{ instrumento.nome }}</h4>
 
-            <article class="card">
-            <div class="card-art art-teclado"><span>🎹</span></div>
-            <div class="card-body">
-                <div class="card-top">
-                <h4>Teclado Casio</h4>
-                <span class="pill pill-ok">Disponível</span>
-                </div>
-                <p class="muted">Teclas · 61 teclas</p>
-                <button class="btn btn-outline">Solicitar empréstimo</button>
-            </div>
-            </article>
+                    {% if instrumento.disponivel %}
 
-            <article class="card">
-            <div class="card-art art-bateria"><span>🥁</span></div>
-            <div class="card-body">
-                <div class="card-top">
-                <h4>Bateria Pearl</h4>
-                <span class="pill pill-busy">Emprestado</span>
-                </div>
-                <p class="muted">Percussão · Acústica</p>
-                <button class="btn btn-disabled" disabled>Indisponível</button>
-            </div>
-            </article>
+                        <span class="pill pill-ok">
+                            Disponível
+                        </span>
 
-            <article class="card">
-            <div class="card-art art-mic"><span>🎤</span></div>
-            <div class="card-body">
-                <div class="card-top">
-                <h4>Microfone Shure</h4>
-                <span class="pill pill-ok">Disponível</span>
+                    {% else %}
+
+                        <span class="pill pill-busy">
+                            Emprestado
+                        </span>
+
+                    {% endif %}
+
                 </div>
-                <p class="muted">Áudio · Vocal</p>
-                <button class="btn btn-outline">Solicitar empréstimo</button>
+
+                <p class="muted">
+                    {{ instrumento.tipo }} · {{ instrumento.descrição }}
+                </p>
+
+                {% if instrumento.disponivel %}
+
+                    <button class="btn btn-outline" disabled>
+                        Disponível para empréstimo
+                    </button>
+
+                {% else %}
+
+                    <button class="btn btn-disabled" disabled>
+                        Indisponível
+                    </button>
+
+                {% endif %}
+
+
+                <!-- AÇÕES DO ADMINISTRADOR -->
+
+                {% if user.is_staff %}
+
+                    <form
+                        method="POST"
+                        action="{% url 'instrumentos:excluir' instrumento.id %}"
+                        onsubmit="return confirm('Deseja realmente excluir este instrumento?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-excluir">
+                            Excluir instrumento
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
             </div>
-            </article>
-        </div>
+
+        </article>
+
+    {% empty %}
+
+        <p class="muted">
+            Nenhum instrumento encontrado nesta categoria.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- PAGINAÇÃO -->
+
+{% if instrumentos.has_other_pages %}
+
+    <div class="paginacao">
+
+        {% if instrumentos.has_previous %}
+
+            <a href="?categoria={{ categoria_atual }}&page={{ instrumentos.previous_page_number }}&q={{ busca|urlencode }}"
+               class="btn btn-outline">
+                ← Anterior
+            </a>
+
+        {% endif %}
+
+        <span class="paginacao-info">
+
+            Página {{ instrumentos.number }}
+            de {{ instrumentos.paginator.num_pages }}
+
+        </span>
+
+        {% if instrumentos.has_next %}
+
+            <a href="?categoria={{ categoria_atual }}&page={{ instrumentos.next_page_number }}&q={{ busca|urlencode }}"
+               class="btn btn-outline">
+                Próxima →
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+{% endif %}
+
+</section>
+
 {% endblock content %}

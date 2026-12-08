@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'instrumentos/css/cadastro.css' %}">
+{% endblock extra_css %}
+
+{% block header %}
+{% endblock header %}
+
+{% block content %}
+
+<div class="app-bar">
+    <div>
+        <h3>Cadastrar instrumento</h3>
+        <p class="muted">
+            Adicione um novo instrumento ao acervo do HarmonIA.
+        </p>
+    </div>
+</div>
+
+
+<div class="cadastro-container">
+
+    <div class="cadastro-intro">
+
+        <span class="cadastro-icone">🎵</span>
+
+        <h3>Novo instrumento</h3>
+
+        <p class="muted">
+            Preencha as informações para adicionar um instrumento.
+        </p>
+
+    </div>
+
+
+    <form method="POST" class="form-instrumento">
+
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="form-erros">
+                <p>Confira os campos abaixo:</p>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+
+        <div class="campo">
+
+            <label for="{{ form.nome.id_for_label }}">
+                Nome do instrumento
+            </label>
+
+            {{ form.nome }}
+
+        </div>
+
+
+        <div class="campo">
+
+            <label for="{{ form.tipo.id_for_label }}">
+                Categoria
+            </label>
+
+            {{ form.tipo }}
+
+        </div>
+
+
+        <div class="campo">
+
+            <label for="{{ form.descrição.id_for_label }}">
+                Descrição
+            </label>
+
+            {{ form.descrição }}
+
+        </div>
+
+
+        <div class="campo disponibilidade">
+
+            {{ form.disponivel }}
+
+            <label for="{{ form.disponivel.id_for_label }}">
+                Disponível para empréstimo
+            </label>
+
+        </div>
+
+
+        <div class="acoes-formulario">
+
+            <a href="{% url 'instrumentos:lista' %}"
+               class="btn btn-ghost">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Salvar instrumento
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock content %}
