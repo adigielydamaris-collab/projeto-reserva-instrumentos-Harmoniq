@@ -16,10 +16,7 @@
         <span class="nav-ic">◷</span>
         Meus empréstimos
       </a>
-      <a class="nav">
-        <span class="nav-ic">◉</span>
-        Perfil
-      </a>
+      
           {% if user.is_authenticated %}
         <form method="post" action="{% url 'logout' %}" class="logout-form">
             {% csrf_token %}
