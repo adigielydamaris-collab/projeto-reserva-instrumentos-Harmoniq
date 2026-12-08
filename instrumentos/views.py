@@ -105,6 +105,45 @@ def cadastrarInstrumento(request):
         {"form": form}
     )
 
+# EDITAR INSTRUMENTO
+@login_required
+@user_passes_test(administrador)
+def editarInstrumento(request, id):
+
+    instrumento = get_object_or_404(
+        Instrumentos,
+        id=id
+    )
+
+    if request.method == "POST":
+
+        form = InstrumentoForm(
+            request.POST,
+            instance=instrumento
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                "Instrumento atualizado com sucesso!"
+            )
+
+            return redirect("instrumentos:lista")
+
+    else:
+        form = InstrumentoForm(instance=instrumento)
+
+    return render(
+        request,
+        "instrumentos/editar.html",
+        {
+            "form": form,
+            "instrumento": instrumento
+        }
+    )
 
 # EXCLUIR INSTRUMENTO
 @login_required
