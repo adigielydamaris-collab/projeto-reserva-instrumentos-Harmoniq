@@ -179,25 +179,31 @@
 
                 {% endif %}
 
-
                 <!-- AÇÕES DO ADMINISTRADOR -->
-
                 {% if user.is_staff %}
+                    <div class="acoes-admin">
 
-                    <form
-                        method="POST"
-                        action="{% url 'instrumentos:excluir' instrumento.id %}"
-                        onsubmit="return confirm('Deseja realmente excluir este instrumento?');">
+                        <a href="{% url 'instrumentos:editar' instrumento.id %}"
+                        class="btn btn-outline btn-editar">
+                            Editar
+                        </a>
 
-                        {% csrf_token %}
+                        <form
+                            method="POST"
+                            action="{% url 'instrumentos:excluir' instrumento.id %}"
+                            onsubmit="return confirm('Deseja realmente excluir este instrumento?');">
 
-                        <button type="submit" class="btn btn-excluir">
-                            Excluir instrumento
-                        </button>
+                            {% csrf_token %}
 
-                    </form>
+                            <button type="submit" class="btn btn-excluir">
+                                Excluir instrumento
+                            </button>
 
+                        </form>
+
+                    </div>
                 {% endif %}
+                
 
             </div>
 
