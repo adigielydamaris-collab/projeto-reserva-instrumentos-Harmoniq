@@ -1,0 +1,498 @@
+
+/* ============================================================
+   HarmonIA — Instrumentos Disponíveis
+   RF02 · US02/US03
+
+   CSS específico da listagem.
+   Herda o tema e a estrutura do base.html.
+   ============================================================ */
+
+
+/* ---------- Cabeçalho da página ---------- */
+
+.app-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.app-bar h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+}
+
+
+/* ---------- Pesquisa ---------- */
+
+.search {
+    min-width: 0;
+}
+
+.search input {
+    width: 280px;
+    max-width: 100%;
+    padding: 10px 14px;
+
+    background: var(--field-fill);
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.search input::placeholder {
+    color: var(--muted);
+}
+
+.search input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+
+/* ---------- Filtros de categorias ---------- */
+
+.chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 14px;
+
+    border-radius: 999px;
+    border: 1px solid var(--line);
+
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+}
+
+.chip-on {
+    background: var(--grad-soft);
+    color: #fff;
+    border-color: var(--line-2);
+}
+
+
+/* ---------- Seções por categoria ---------- */
+
+.secao-instrumentos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.secao-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.secao-cabecalho h4 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.secao-contador {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.secao-vazia {
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--panel-fill);
+    border: 1px dashed var(--line-2);
+    border-radius: 12px;
+}
+
+
+/* ---------- Cards ---------- */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--panel-fill);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-2);
+}
+
+
+/* ---------- Área ilustrativa ---------- */
+
+.card-art {
+    aspect-ratio: 16 / 10;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 54px;
+
+    background: var(--grad-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 30% 20%,
+            rgba(255, 255, 255, 0.18),
+            transparent 50%
+        );
+}
+
+
+/* Cores por tipo de instrumento */
+
+.art-violao {
+    background: linear-gradient(135deg, #3a2a7c, #5a4dd1);
+}
+
+.art-violino {
+    background: linear-gradient(135deg, #2b3a8a, #4a8bff);
+}
+
+.art-sax {
+    background: linear-gradient(135deg, #4a2a7c, #a35eff);
+}
+
+.art-teclado {
+    background: linear-gradient(135deg, #1f3a8a, #5e8eff);
+}
+
+.art-bateria {
+    background: linear-gradient(135deg, #2a1f6b, #7c5cff);
+}
+
+.art-mic {
+    background: linear-gradient(135deg, #2b4a8a, #5cb8ff);
+}
+
+
+/* ---------- Conteúdo do card ---------- */
+
+.card-body {
+    padding: 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    flex: 1;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.card-top h4 {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.card-body .muted {
+    line-height: 1.5;
+}
+
+.card-body .btn {
+    margin-top: 6px;
+}
+
+
+/* ---------- Disponibilidade ---------- */
+
+.pill {
+    font-size: 11px;
+    padding: 4px 9px;
+
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.pill-ok {
+    background: rgba(94, 234, 212, 0.12);
+    color: #5eead4;
+    border-color: rgba(94, 234, 212, 0.3);
+}
+
+.pill-busy {
+    background: rgba(255, 122, 162, 0.12);
+    color: #ff9bbb;
+    border-color: rgba(255, 122, 162, 0.3);
+}
+
+
+/* ---------- Botão de empréstimo ---------- */
+
+.btn-outline {
+    background: transparent;
+    color: #cdbcff;
+    border: 1px solid var(--line-2);
+}
+
+.btn-outline:hover {
+    background: var(--primary-soft);
+}
+
+.btn-disabled {
+    background: rgba(255, 255, 255, 0.04);
+    color: #7d85ad;
+    cursor: not-allowed;
+    border: 1px dashed var(--line-2);
+}
+
+
+/* ---------- Administração ---------- */
+
+.acoes-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+}
+
+.acoes-admin form {
+    margin: 0;
+}
+
+.btn-excluir {
+    width: 100%;
+    background: rgba(255, 122, 162, 0.08);
+    color: #ff9bbb;
+    border: 1px solid rgba(255, 122, 162, 0.25);
+}
+
+.btn-excluir:hover {
+    background: rgba(255, 122, 162, 0.16);
+}
+
+
+/* ---------- Paginação por categoria ---------- */
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 18px 0;
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.paginacao-info {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.paginacao a {
+    text-decoration: none;
+}
+
+.paginacao .btn {
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+.paginacao .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ---------- Mensagens ---------- */
+
+.mensagem-lista {
+    padding: 12px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: var(--panel-fill);
+    color: var(--text);
+    font-size: 13px;
+}
+
+
+/* ---------- Estado vazio ---------- */
+
+.lista-vazia {
+    padding: 35px 20px;
+    text-align: center;
+
+    background: var(--panel-fill);
+    border: 1px dashed var(--line-2);
+    border-radius: 14px;
+}
+
+.lista-vazia h4 {
+    margin: 10px 0;
+    color: var(--text);
+}
+
+.lista-vazia p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 760px) {
+    .search,
+    .search input {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(180px, 1fr)
+        );
+    }
+}
+
+@media (max-width: 480px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card-art {
+        aspect-ratio: 16 / 9;
+    }
+
+    .chips {
+        gap: 6px;
+    }
+
+    .chip {
+        padding: 7px 11px;
+        font-size: 12px;
+    }
+
+    .secao-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .chip {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+
+
+/* Separação das categorias */
+
+.secao-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.secao-cabecalho h4 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text);
+}
+
+/* Paginação */
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.paginacao-info {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Exclusão */
+
+.btn-excluir {
+    width: 100%;
+    margin-top: 8px;
+    background: rgba(255, 80, 110, 0.12);
+    border: 1px solid rgba(255, 80, 110, 0.3);
+    color: #ff9bbb;
+}
+
+.btn-excluir:hover {
+    background: rgba(255, 80, 110, 0.22);
+}
